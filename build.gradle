@@ -9,10 +9,24 @@ plugins {
 group = 'com.hamvocke.spring-testing'
 version = '0.0.1-SNAPSHOT'
 
+
 java {
 	toolchain {
-		languageVersion = JavaLanguageVersion.of(25)
+		languageVersion = JavaLanguageVersion.of(23)
 	}
+}
+
+// Add this block below the java block
+tasks.withType(JavaCompile).configureEach {
+	options.compilerArgs += '--enable-preview'
+}
+
+tasks.withType(Test).configureEach {
+	jvmArgs += '--enable-preview'
+}
+
+tasks.withType(JavaExec).configureEach {
+	jvmArgs += '--enable-preview'
 }
 
 repositories {
